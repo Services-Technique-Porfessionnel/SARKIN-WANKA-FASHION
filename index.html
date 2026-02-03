@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarkin Wanka Fashion Design | Excellence en Couture</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <img src="img/LOGO DE L'ATTELIE.jpg" alt="Sarkin Wanka Logo">
+                <span>Sarkin Wanka</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#galerie">Galerie</a></li>
+                <li><a href="#propos">À Propos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="accueil" class="hero">
+            <div class="hero-content">
+                <h1 class="reveal">Sarkin Wanka Fashion Design</h1>
+                <p class="reveal">L'art de la couture traditionnelle et moderne redéfini.</p>
+                <a href="#galerie" class="btn reveal">Découvrir la collection</a>
+            </div>
+        </section>
+
+        <section id="galerie" class="gallery-section container">
+            <h2 class="section-title">Notre Galerie</h2>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Les images seront injectées par JavaScript ou manuellement ici -->
+            </div>
+        </section>
+
+        <section id="propos" class="about-section">
+            <div class="container about-flex">
+                <div class="about-text reveal">
+                    <h2>À Propos de SARKIN WANKA</h2>
+                    <p>Fondée par la passion de l'excellence et du détail, Sarkin Wanka Fashion Design est bien plus
+                        qu'un atelier de couture. C'est un lieu où le tissu rencontre l'imagination pour créer des
+                        pièces uniques qui racontent une histoire.</p>
+                    <p>Notre mission est de sublimer votre élégance à travers des coupes parfaites et des finitions
+                        soignées.</p>
+                </div>
+                <div class="about-image reveal">
+                    <img src="img/atelier.jpg" alt="Atelier Couture">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <h3>Sarkin Wanka Fashion Design</h3>
+                <p>Excellence & Élégance</p>
+            </div>
+            <div class="footer-contact">
+                <p>Contactez-nous pour vos commandes sur mesure.</p>
+                <p><strong>FAD :</strong> +227 91 03 80 61</p>
+                <div class="social-icons">
+                    <a href="https://wa.me/22791038061" target="_blank" class="wa-btn" style="margin-top: 10px;">Nous
+                        contacter via WhatsApp</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Sarkin Wanka Fashion Design. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox for Gallery -->
+    <div id="lightbox" class="lightbox">
+        <span class="close">&times;</span>
+        <img class="lightbox-content" id="lightboxImg">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
