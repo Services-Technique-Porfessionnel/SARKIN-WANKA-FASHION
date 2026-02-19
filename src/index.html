@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SARKIN WANKA - Gestion d'Atelier de Couture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="../assets/logo.jpg" alt="SARKIN WANKA" class="sidebar-logo" id="sidebarLogo">
+      <h2 class="sidebar-title">SARKIN WANKA</h2>
+      <span class="sidebar-subtitle">Fashion Design</span>
+    </div>
+    <ul class="nav-menu">
+      <li class="nav-item active" data-section="dashboard">
+        <span class="nav-icon">📊</span>
+        <span class="nav-text">Tableau de Bord</span>
+      </li>
+      <li class="nav-item" data-section="nouvelle-commande">
+        <span class="nav-icon">✂️</span>
+        <span class="nav-text">Nouvelle Commande</span>
+      </li>
+      <li class="nav-item" data-section="historique">
+        <span class="nav-icon">📋</span>
+        <span class="nav-text">Historique</span>
+      </li>
+      <li class="nav-item" data-section="tailleurs">
+        <span class="nav-icon">👔</span>
+        <span class="nav-text">Gestion Tailleurs</span>
+      </li>
+      <li class="nav-item" data-section="sauvegarde">
+        <span class="nav-icon">💾</span>
+        <span class="nav-text">Sauvegarde</span>
+      </li>
+      <li class="nav-item" data-section="solde">
+        <span class="nav-icon">💰</span>
+        <span class="nav-text">Solde / Recettes</span>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <span>© FAHADE SARKIN WANKA</span>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="content-section active" id="section-dashboard">
+      <div class="section-header">
+        <h1 class="section-title">📊 Tableau de Bord</h1>
+        <p class="section-subtitle">Vue d'ensemble de votre atelier</p>
+      </div>
+
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card stat-gold clickable" onclick="filtrerDashboard('aujourdhui')">
+          <div class="stat-value" id="stat-terminees">0</div>
+          <div class="stat-label">Terminées Aujourd'hui</div>
+        </div>
+        <div class="stat-card stat-blue clickable" onclick="filtrerDashboard('en_attente')">
+          <div class="stat-value" id="stat-en-attente">0</div>
+          <div class="stat-label">En Attente</div>
+        </div>
+        <div class="stat-card stat-green clickable" onclick="filtrerDashboard('termine')">
+          <div class="stat-value" id="stat-total-termine">0</div>
+          <div class="stat-label">Total Terminées</div>
+        </div>
+        <div class="stat-card stat-purple clickable" onclick="filtrerDashboard('tous')">
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">Total Commandes</div>
+        </div>
+      </div>
+
+      <!-- Alertes livraison -->
+      <div class="dashboard-section">
+        <h2 class="dash-title">🚨 Alertes — Commandes en Retard</h2>
+        <div class="table-container" id="alertesRetard">
+          <p class="empty-state">Aucune commande en retard 🎉</p>
+        </div>
+      </div>
+
+      <div class="dashboard-section">
+        <h2 class="dash-title">📅 À Livrer Bientôt (3 jours)</h2>
+        <div class="table-container" id="alertesLivraison">
+          <p class="empty-state">Aucune livraison prévue</p>
+        </div>
+      </div>
+
+      <div class="dashboard-section">
+        <h2 class="dash-title">👔 Suivi des Tailleurs</h2>
+        <div class="table-container" id="suiviTailleurs">
+          <p class="empty-state">Aucun tailleur enregistré</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NOUVELLE COMMANDE ============ -->
+    <section class="content-section" id="section-nouvelle-commande">
+      <div class="section-header">
+        <h1 class="section-title">✂️ Nouvelle Commande</h1>
+        <p class="section-subtitle">Enregistrer un nouveau client et ses mesures</p>
+      </div>
+
+      <form class="form-container" id="formCommande">
+        <input type="hidden" id="edit-id" value="">
+
+        <!-- Informations Client -->
+        <div class="form-section">
+          <h3 class="form-section-title">👤 Informations Client</h3>
+          <div class="form-grid">
+            <div class="form-group" style="position: relative;">
+              <label><i class="fas fa-user"></i> Nom du Client</label>
+              <input type="text" id="client_nom" placeholder="Nom complet" required autocomplete="off">
+              <div id="suggestions_nom" class="autocomplete-suggestions"></div>
+            </div>
+            <div class="form-group" style="position: relative;">
+              <label><i class="fas fa-phone"></i> Téléphone</label>
+              <input type="tel" id="client_telephone" placeholder="Numéro de téléphone" required autocomplete="off">
+              <div id="suggestions_telephone" class="autocomplete-suggestions"></div>
+            </div>
+            <div class="form-group">
+              <label for="date_depot">Date de Dépôt *</label>
+              <input type="date" id="date_depot" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mesures -->
+        <div class="form-section">
+          <h3 class="form-section-title">📏 Mesures (en cm)</h3>
+          <div class="form-grid mesures-grid">
+            <div class="form-group">
+              <label for="cou">Cou</label>
+              <input type="number" id="cou" step="0.1" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label for="dos">Dos</label>
+              <input type="number" id="dos" step="0.1" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label for="bras">Bras</label>
+              <input type="number" id="bras" step="0.1" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label for="cuisse">Cuisse</label>
+              <input type="number" id="cuisse" step="0.1" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label for="longueur_chemise">Long. Chemise</label>
+              <input type="number" id="longueur_chemise" step="0.1" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label for="poitrine">Poitrine</label>
+              <input type="number" id="poitrine" step="0.1" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label for="longueur_pantalon">Long. Pantalon</label>
+              <input type="number" id="longueur_pantalon" step="0.1" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label for="ceinture">Ceinture</label>
+              <input type="number" id="ceinture" step="0.1" placeholder="0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Tissu & Tailleur -->
+        <div class="form-section">
+          <h3 class="form-section-title">🧵 Tissu & Tailleur</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="type_tissu">Type de Tissu / Pagne</label>
+              <select id="type_tissu">
+                <option value="">-- Sélectionner un tissu --</option>
+                <option value="Bazin">Bazin</option>
+                <option value="Wax">Wax</option>
+                <option value="Super Deluxe">Super Deluxe</option>
+                <option value="Damassé">Damassé</option>
+                <option value="Brodé">Brodé</option>
+                <option value="Satin">Satin</option>
+                <option value="Coton">Coton</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tailleur_id">Tailleur Assigné</label>
+              <select id="tailleur_id">
+                <option value="">-- Sélectionner un tailleur --</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Finances -->
+        <div class="form-section">
+          <h3 class="form-section-title">💰 Gestion Financière</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="prix_total">Prix Total (FCFA)</label>
+              <input type="number" id="prix_total" step="100" placeholder="0" oninput="calculerReste()">
+            </div>
+            <div class="form-group">
+              <label for="avance">Avance (FCFA)</label>
+              <input type="number" id="avance" step="100" placeholder="0" oninput="calculerReste()">
+            </div>
+            <div class="form-group">
+              <label for="reste">Reste à Payer (FCFA)</label>
+              <input type="number" id="reste" step="100" placeholder="0" readonly class="reste-input">
+            </div>
+            <div class="form-group checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="tout_paye" onchange="toggleToutPaye()">
+                <span class="checkbox-custom"></span>
+                <span>Tout Payé</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Planification & Livraison -->
+        <div class="form-section">
+          <h3 class="form-section-title">📅 Planification & Livraison</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="date_rdv">Date de Rendez-vous</label>
+              <input type="date" id="date_rdv">
+            </div>
+            <div class="form-group">
+              <label for="statut">Statut</label>
+              <select id="statut">
+                <option value="en_attente">En Attente</option>
+                <option value="termine">Terminé</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="livraison" onchange="toggleLivraison()">
+                <span class="checkbox-custom"></span>
+                <span>Livraison à Domicile</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-grid livraison-fields" id="livraisonFields" style="display:none;">
+            <div class="form-group">
+              <label for="adresse_livraison">Adresse de Livraison</label>
+              <input type="text" id="adresse_livraison" placeholder="Adresse complète">
+            </div>
+            <div class="form-group">
+              <label for="frais_livraison">Frais de Livraison (FCFA)</label>
+              <input type="number" id="frais_livraison" step="100" placeholder="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="btnSubmitCommande">
+            <span>✅ Enregistrer la Commande</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnAnnuler" onclick="annulerEdition()"
+            style="display:none;">
+            <span>❌ Annuler</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ HISTORIQUE ============ -->
+    <section class="content-section" id="section-historique">
+      <div class="section-header">
+        <h1 class="section-title">📋 Historique des Dépôts</h1>
+        <p class="section-subtitle">Tous les dépôts de l'atelier</p>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label>Période :</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="date" id="filterDateDebut" onchange="chargerHistorique()" style="width: 140px;">
+            <span style="align-self: center;">à</span>
+            <input type="date" id="filterDateFin" onchange="chargerHistorique()" style="width: 140px;">
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Statut :</label>
+          <select id="filterStatut" onchange="chargerHistorique()">
+            <option value="tous">Tous les statuts</option>
+            <option value="en_attente">En Attente</option>
+            <option value="termine">Terminés</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Paiement :</label>
+          <select id="filterPaiement" onchange="chargerHistorique()">
+            <option value="tous">Tous</option>
+            <option value="paye">Soldé (Reste = 0)</option>
+            <option value="impaye">Non Soldé (Reste > 0)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Recherche :</label>
+          <input type="text" id="filterSearch" placeholder="Nom ou téléphone..." oninput="chargerHistorique()">
+        </div>
+        <div class="filter-group" style="align-self: flex-end;">
+          <button class="btn btn-secondary btn-small" onclick="resetFilters()">🔄 Reset</button>
+        </div>
+      </div>
+
+      <div class="table-container" id="historiqueTable">
+        <p class="empty-state">Aucune commande enregistrée</p>
+      </div>
+    </section>
+
+    <!-- ============ SOLDE / RECETTES ============ -->
+    <section class="content-section" id="section-solde">
+      <div class="section-header">
+        <h1 class="section-title">💰 Solde & Recettes</h1>
+        <p class="section-subtitle">Vue financière de l'atelier</p>
+      </div>
+
+      <div class="periode-tabs">
+        <button class="periode-tab active" data-periode="semaine" onclick="changerPeriode('semaine', this)">📅 Cette
+          Semaine</button>
+        <button class="periode-tab" data-periode="mois" onclick="changerPeriode('mois', this)">📆 Ce Mois</button>
+        <button class="periode-tab" data-periode="annee" onclick="changerPeriode('annee', this)">📊 Cette Année</button>
+        <button class="periode-tab" data-periode="tout" onclick="changerPeriode('tout', this)">🌐 Tout</button>
+      </div>
+
+      <div class="stats-grid" id="soldeStats">
+        <div class="stat-card stat-gold clickable" onclick="filtrerSolde('total')">
+          <div class="stat-value" id="solde-total-prix">0 F</div>
+          <div class="stat-label">Total Facturé</div>
+        </div>
+        <div class="stat-card stat-green clickable" onclick="filtrerSolde('encaisse')">
+          <div class="stat-value" id="solde-total-avance">0 F</div>
+          <div class="stat-label">Total Encaissé</div>
+        </div>
+        <div class="stat-card stat-orange clickable" onclick="filtrerSolde('reste')">
+          <div class="stat-value" id="solde-total-reste">0 F</div>
+          <div class="stat-label">Reste à Encaisser</div>
+        </div>
+        <div class="stat-card stat-blue clickable" onclick="filtrerSolde('nombre')">
+          <div class="stat-value" id="solde-nb-commandes">0</div>
+          <div class="stat-label">Nombre de Commandes</div>
+        </div>
+      </div>
+
+      <div class="dashboard-section">
+        <h2 class="dash-title">📊 Détail par Jour</h2>
+        <div class="table-container" id="recettesParJour">
+          <p class="empty-state">Aucune donnée pour cette période</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GESTION TAILLEURS ============ -->
+    <section class="content-section" id="section-tailleurs">
+      <div class="section-header">
+        <h1 class="section-title">👔 Gestion des Tailleurs</h1>
+        <p class="section-subtitle">Ajouter, modifier ou supprimer les tailleurs de l'atelier</p>
+      </div>
+
+      <div class="form-section compact-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="tailleur_nom">Nom du Tailleur *</label>
+            <input type="text" id="tailleur_nom" placeholder="Nom complet">
+          </div>
+          <div class="form-group">
+            <label for="tailleur_tel">Téléphone</label>
+            <input type="tel" id="tailleur_tel" placeholder="Numéro">
+          </div>
+          <div class="form-group form-btn-group">
+            <button class="btn btn-primary" onclick="ajouterTailleur()">➕ Ajouter</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-container" id="tailleursTable">
+        <p class="empty-state">Aucun tailleur enregistré</p>
+      </div>
+    </section>
+
+    <!-- ============ SAUVEGARDE ============ -->
+    <section class="content-section" id="section-sauvegarde">
+      <div class="section-header">
+        <h1 class="section-title">💾 Sauvegarde</h1>
+        <p class="section-subtitle">Exporter votre base de données</p>
+      </div>
+
+      <div class="backup-card">
+        <div class="backup-icon">🛡️</div>
+        <h2>Protégez vos données</h2>
+        <p>Exportez régulièrement votre base de données sur une clé USB ou un disque externe pour éviter toute perte.
+        </p>
+        <button class="btn btn-primary btn-large" onclick="exporterBDD()">
+          <span>📥 Exporter la Base de Données</span>
+        </button>
+        <div id="backupResult" class="backup-result"></div>
+      </div>
+    </section>
+
+    <!-- ============ MODAL REÇU ============ -->
+    <div class="modal-overlay" id="recuModal">
+      <div class="modal-content recu-modal">
+        <button class="modal-close" onclick="fermerRecu()">✕</button>
+        <div class="recu-container" id="recuContent">
+          <!-- Reçu dynamique ici -->
+        </div>
+        <div class="recu-actions">
+          <button class="btn btn-primary" onclick="imprimerRecu()">🖨️ Imprimer</button>
+          <button class="btn btn-secondary" onclick="fermerRecu()">Fermer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MODAL CONFIG PIN ============ -->
+    <div class="modal-overlay" id="pinConfigModal">
+      <div class="modal-content pin-modal">
+        <h2 style="text-align: center; color: var(--gold); margin-bottom: 16px;">🔐 Configuration du Code PIN</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 24px;">
+          Définissez un code PIN à 6 chiffres pour protéger l'accès au solde et la suppression de commandes.
+        </p>
+        <div class="pin-input-container">
+          <input type="password" class="pin-input" id="pinConfig1" maxlength="1" pattern="[0-9]" inputmode="numeric">
+          <input type="password" class="pin-input" id="pinConfig2" maxlength="1" pattern="[0-9]" inputmode="numeric">
+          <input type="password" class="pin-input" id="pinConfig3" maxlength="1" pattern="[0-9]" inputmode="numeric">
+          <input type="password" class="pin-input" id="pinConfig4" maxlength="1" pattern="[0-9]" inputmode="numeric">
+          <input type="password" class="pin-input" id="pinConfig5" maxlength="1" pattern="[0-9]" inputmode="numeric">
+          <input type="password" class="pin-input" id="pinConfig6" maxlength="1" pattern="[0-9]" inputmode="numeric">
+        </div>
+        <div class="pin-actions">
+          <button class="btn btn-primary btn-large" onclick="confirmerConfigPin()">✅ Confirmer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MODAL SAISIE PIN ============ -->
+    <div class="modal-overlay" id="pinEntryModal">
+      <div class="modal-content pin-modal">
+        <button class="modal-close" onclick="fermerPinEntry()">✕</button>
+        <h2 style="text-align: center; color: var(--gold); margin-bottom: 16px;">🔐 Code PIN Requis</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 24px;">
+          Entrez votre code PIN à 6 chiffres
+        </p>
+        <div class="pin-input-container">
+          <input type="password" class="pin-input" id="pinEntry1" maxlength="1" pattern="[0-9]" inputmode="numeric">
+          <input type="password" class="pin-input" id="pinEntry2" maxlength="1" pattern="[0-9]" inputmode="numeric">
+          <input type="password" class="pin-input" id="pinEntry3" maxlength="1" pattern="[0-9]" inputmode="numeric">
+          <input type="password" class="pin-input" id="pinEntry4" maxlength="1" pattern="[0-9]" inputmode="numeric">
+          <input type="password" class="pin-input" id="pinEntry5" maxlength="1" pattern="[0-9]" inputmode="numeric">
+          <input type="password" class="pin-input" id="pinEntry6" maxlength="1" pattern="[0-9]" inputmode="numeric">
+        </div>
+        <div id="pinError" style="color: var(--accent-red); text-align: center; margin-top: 12px; display: none;">
+          ❌ Code PIN incorrect
+        </div>
+        <div class="pin-actions">
+          <button class="btn btn-primary btn-large" onclick="verifierPin()">✅ Valider</button>
+          <button class="btn btn-secondary" onclick="ouvrirResetPin()">Mot de passe oublié ?</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MODAL RESET PIN ============ -->
+    <div class="modal-overlay" id="pinResetModal">
+      <div class="modal-content pin-modal">
+        <button class="modal-close" onclick="fermerResetPin()">✕</button>
+        <h2 style="text-align: center; color: var(--gold); margin-bottom: 16px;">🔄 Réinitialiser le PIN</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 24px;">
+          Entrez votre numéro de téléphone de récupération
+        </p>
+        <div class="form-group">
+          <input type="tel" id="telReset" placeholder="Numéro de téléphone"
+            style="width: 100%; text-align: center; font-size: 1.1rem;">
+        </div>
+        <div id="resetError" style="color: var(--accent-red); text-align: center; margin-top: 12px; display: none;">
+          ❌ Numéro incorrect
+        </div>
+        <div class="pin-actions">
+          <button class="btn btn-primary btn-large" onclick="verifierTelReset()">✅ Vérifier</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MODAL DETAILS TAILLEUR ============ -->
+    <div class="modal-overlay" id="tailleurDetailsModal">
+      <div class="modal-content" style="max-width: 900px;">
+        <button class="modal-close" onclick="fermerTailleurDetails()">✕</button>
+        <h2 id="tailleurDetailsTitle" style="color: var(--gold); margin-bottom: 8px;">Détails du Tailleur</h2>
+        <p id="tailleurDetailsStats" style="color: var(--text-muted); margin-bottom: 24px; font-weight: 500;"></p>
+
+        <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+          <table id="tailleurDetailsTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Client</th>
+                <th>Tissu</th>
+                <th>Prix</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="tailleurDetailsBody">
+              <!-- Rempli en JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pin-actions" style="margin-top: 24px;">
+          <button class="btn btn-secondary" onclick="fermerTailleurDetails()">Fermer</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+
+  <script src="renderer.js"></script>
+</body>
+
+</html>
